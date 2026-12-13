@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALE &amp; STONE — Architectural Remodeling &amp; Courtyard Studio</title>
+  <style>
+    :root {
+      --bg: #F4F3EF;
+      --bg-alt: #EAE8E1;
+      --surface: #FAF9F6;
+      --ink: #141619;
+      --ink-muted: #4C5057;
+      --ink-soft: #757980;
+      --sage: #4A5D4E;
+      --sage-dark: #364639;
+      --sage-soft: #E5ECE6;
+      --line: #D6D3CA;
+      --line-strong: #B9B5A9;
+      --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --serif: Georgia, 'Times New Roman', serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Architectural Header */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 243, 239, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .brand-coord {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+    .arch-nav {
+      display: none;
+      gap: 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .arch-nav a:hover { color: var(--sage); }
+    @media (min-width: 880px) { .arch-nav { display: flex; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .btn-dark:hover { background: var(--sage); }
+    .btn-sage {
+      background: var(--sage);
+      color: var(--surface);
+    }
+    .btn-sage:hover { background: var(--sage-dark); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--surface); }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-idx::after {
+      content: "";
+      flex: 1;
+      max-width: 72px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+    @media (min-width: 920px) {
+      .hero { padding: 64px 0 72px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin: 0 0 20px;
+    }
+    .hero h1 span {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--sage);
+    }
+    .hero-copy {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-spec-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .spec-num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .spec-cap {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Shell */
+    .arch-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 820px) {
+      .section-header {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+      }
+    }
+    .section-header h2 {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0;
+    }
+    .section-header p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 480px;
+      justify-self: start;
+    }
+    @media (min-width: 820px) {
+      .section-header p { justify-self: end; }
+    }
+
+    /* Before / After Comparison Slider */
+    .compare-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 16px;
+    }
+    .compare-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .snap-btns { display: flex; gap: 6px; }
+    .snap-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .snap-btn:hover, .snap-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      user-select: none;
+      touch-action: none;
+      background: #E7E4DC;
+    }
+    .compare-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .compare-layer svg {
+      width: 100%;
+      height: 100%;
+    }
+    .compare-after {
+      clip-path: inset(0 0 0 50%);
+    }
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--ink);
+      transform: translateX(-50%);
+      cursor: ew-resize;
+      z-index: 10;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--surface);
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(20, 22, 25, 0.25);
+    }
+    .stage-badge {
+      position: absolute;
+      top: 14px;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(20, 22, 25, 0.84);
+      color: var(--surface);
+      z-index: 5;
+    }
+    .badge-before { left: 14px; }
+    .badge-after { right: 14px; background: rgba(74, 93, 78, 0.92); }
+    .compare-range-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .compare-range-row input { flex: 1; accent-color: var(--sage); }
+
+    /* Interactive Floorplan Hotspots */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (min-width: 900px) {
+      .plan-grid { grid-template-columns: 1.25fr 0.75fr; }
+    }
+    .plan-canvas {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px;
+      position: relative;
+    }
+    .hotspot-group { cursor: pointer; }
+    .hotspot-ring { transition: transform 0.2s ease, fill 0.2s ease; transform-origin: center; }
+    .hotspot-group:hover .hotspot-ring { fill: var(--sage); }
+    .hotspot-group.active .hotspot-ring { fill: var(--sage); }
+
+    .material-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .mat-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mat-tab {
+      padding: 8px 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .mat-tab.active {
+      background: var(--sage);
+      color: var(--surface);
+      border-color: var(--sage);
+    }
+    .mat-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .mat-title {
+      font-size: 24px;
+      font-weight: 500;
+      margin: 6px 0 8px;
+    }
+    .mat-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .mat-specs {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .mat-spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 6px;
+    }
+    .mat-spec-row span:first-child {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    /* Scope & Budget Estimator */
+    .estimator-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 900px) {
+      .estimator-shell { grid-template-columns: 1fr 1fr; }
+    }
+    .est-controls {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .ctrl-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) { .option-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      padding: 12px 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .opt-btn small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .opt-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+    .opt-btn.active small { color: rgba(250, 249, 246, 0.72); }
+
+    .sqft-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .sqft-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .est-output {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .budget-range {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 6px 0;
+    }
+    .budget-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(250, 249, 246, 0.7);
+    }
+    .timeline-bar {
+      display: flex;
+      height: 10px;
+      gap: 3px;
+      margin: 14px 0 10px;
+    }
+    .tl-seg-1 { background: #9BB39F; }
+    .tl-seg-2 { background: #C8C4B8; }
+    .tl-seg-3 { background: #4A5D4E; }
+    .tl-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(250, 249, 246, 0.8);
+    }
+    .deliverables-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: rgba(250, 249, 246, 0.85);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Footer */
+    .studio-footer {
+      padding: 36px 0 48px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Consultation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 22, 25, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 26px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .modal-head h3 { margin: 0; font-size: 20px; font-weight: 600; }
+    .close-modal {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-size: 18px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-size: 14px;
+    }
+    .form-error {
+      color: #9B2C2C;
+      font-size: 12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .confirm-box {
+      display: none;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage);
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="container header-row">
+      <a href="#top" class="brand-lockup">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" fill="none" stroke="#141619" stroke-width="1.5" />
+          <line x1="1" y1="16" x2="31" y2="16" stroke="#4A5D4E" stroke-width="1.5" />
+          <line x1="16" y1="1" x2="16" y2="31" stroke="#141619" stroke-width="1.5" />
+        </svg>
+        <div>
+          <div class="brand-title">VALE &amp; STONE</div>
+          <div class="brand-coord">45.5152° N · PORTLAND / ZÜRICH</div>
+        </div>
+      </a>
+
+      <nav class="arch-nav" aria-label="Section Index">
+        <a href="#transformation">02 / Transformation</a>
+        <a href="#spatial-plan">03 / Spatial Plan</a>
+        <a href="#estimator">04 / Scope &amp; Budget</a>
+      </nav>
+
+      <button type="button" class="btn btn-dark" id="openModalBtn">Request Consultation</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="section-idx">01 / Architectural Remodeling &amp; Courtyard Studio</div>
+        <div class="hero-grid">
+          <div>
+            <h1>Quiet structural clarity for <span>enduring</span> residences.</h1>
+            <p class="hero-copy">
+              We transform compartmentalized 20th-century homes into light-filled timber, stone, and acoustic-glass sanctuaries—managing architectural design, municipal permitting, and bespoke millwork under one roof.
+            </p>
+            <div class="hero-actions">
+              <a href="#transformation" class="btn btn-sage">Inspect Before / After</a>
+              <a href="#estimator" class="btn btn-ghost">Estimate Project Budget</a>
+            </div>
+          </div>
+
+          <div class="hero-spec-panel">
+            <svg viewBox="0 0 420 185" width="100%" role="img" aria-label="Architectural elevation drawing">
+              <rect x="0" y="0" width="420" height="185" fill="#F4F3EF" />
+              <!-- Grid hairlines -->
+              <line x1="20" y1="150" x2="400" y2="150" stroke="#141619" stroke-width="1.5" />
+              <line x1="40" y1="44" x2="380" y2="44" stroke="#B9B5A9" stroke-dasharray="4 4" />
+              <!-- Pavilion Roof & Beams -->
+              <rect x="44" y="44" width="332" height="12" fill="#141619" />
+              <rect x="64" y="56" width="10" height="94" fill="#4A5D4E" />
+              <rect x="206" y="56" width="8" height="94" fill="#141619" />
+              <rect x="346" y="56" width="10" height="94" fill="#4A5D4E" />
+              <!-- Glazing -->
+              <rect x="74" y="56" width="132" height="94" fill="#E5ECE6" stroke="#141619" stroke-width="1" />
+              <rect x="214" y="56" width="132" height="94" fill="#E5ECE6" stroke="#141619" stroke-width="1" />
+              <!-- Courtyard Tree Silhouette -->
+              <circle cx="280" cy="108" r="24" fill="#4A5D4E" opacity="0.28" />
+              <line x1="280" y1="108" x2="280" y2="150" stroke="#4A5D4E" stroke-width="2" />
+              <!-- Dimension callout -->
+              <line x1="44" y1="28" x2="376" y2="28" stroke="#757980" stroke-width="1" />
+              <text x="210" y="22" text-anchor="middle" font-family="monospace" font-size="9" fill="#4C5057">SPAN 12.40 M · COURTYARD ELEVATION</text>
+            </svg>
+            <div class="spec-grid">
+              <div>
+                <div class="spec-num">38</div>
+                <div class="spec-cap">Residences Built</div>
+              </div>
+              <div>
+                <div class="spec-num">14 mo</div>
+                <div class="spec-cap">Avg Full Turnkey</div>
+              </div>
+              <div>
+                <div class="spec-num">AIA / SIA</div>
+                <div class="spec-cap">Aligned Practice</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Before / After Transformation Slider -->
+    <section class="arch-section" id="transformation">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-idx">02 / Structural Transformation</div>
+            <h2>Before &amp; After Elevation</h2>
+          </div>
+          <p>Drag the divider across the elevation—or use the snap controls—to compare the original 1984 compartmentalized layout against the 2026 open-plan timber &amp; glazing remodel.</p>
+        </div>
+
+        <div class="compare-wrap">
+          <div class="compare-toolbar">
+            <span>CASE STUDY: LAURELHURST COURTYARD PAVILION · 2,400 SQ FT</span>
+            <div class="snap-btns">
+              <button type="button" class="snap-btn" data-snap="20">20%</button>
+              <button type="button" class="snap-btn active" data-snap="50">50%</button>
+              <button type="button" class="snap-btn" data-snap="80">80%</button>
+            </div>
+          </div>
+
+          <div class="compare-stage" id="compareStage">
+            <!-- BEFORE LAYER -->
+            <div class="compare-layer">
+              <span class="stage-badge badge-before">Before · 1984 Partitioned</span>
+              <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dated 1984 interior before remodeling">
+                <rect width="960" height="540" fill="#DCD7CB" />
+                <!-- Low acoustic ceiling soffit -->
+                <rect x="0" y="0" width="960" height="96" fill="#C7C1B4" />
+                <rect x="120" y="34" width="210" height="24" fill="#EAE7DF" stroke="#9B9588" />
+                <rect x="610" y="34" width="210" height="24" fill="#EAE7DF" stroke="#9B9588" />
+                <!-- Dated Partition Wall -->
+                <rect x="420" y="96" width="120" height="330" fill="#BFB8AA" stroke="#8C8578" stroke-width="2" />
+                <!-- Small cramped window -->
+                <rect x="110" y="140" width="190" height="140" fill="#A9B0B5" stroke="#6E695F" stroke-width="8" />
+                <line x1="205" y1="140" x2="205" y2="280" stroke="#6E695F" stroke-width="5" />
+                <line x1="110" y1="210" x2="300" y2="210" stroke="#6E695F" stroke-width="5" />
+                <!-- Upper dated cabinets -->
+                <rect x="590" y="110" width="280" height="110" fill="#9A7D5C" stroke="#5E4A35" stroke-width="2" />
+                <line x1="683" y1="110" x2="683" y2="220" stroke="#5E4A35" stroke-width="2" />
+                <line x1="776" y1="110" x2="776" y2="220" stroke="#5E4A35" stroke-width="2" />
+                <!-- Lower counter -->
+                <rect x="590" y="290" width="280" height="136" fill="#8C6E4E" stroke="#5E4A35" stroke-width="2" />
+                <!-- Linoleum grid floor -->
+                <polygon points="0,426 960,426 960,540 0,540" fill="#C2BAA9" />
+                <line x1="0" y1="464" x2="960" y2="464" stroke="#A69E8E" />
+                <line x1="0" y1="502" x2="960" y2="502" stroke="#A69E8E" />
+              </svg>
+            </div>
+
+            <!-- AFTER LAYER -->
+            <div class="compare-layer compare-after" id="afterLayer">
+              <span class="stage-badge badge-after">After · 2026 Open Pavilion</span>
+              <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Modern timber and glass remodeling">
+                <rect width="960" height="540" fill="#F4F3EF" />
+                <!-- White Oak Slatted Ceiling -->
+                <rect x="0" y="0" width="960" height="68" fill="#D4B895" />
+                <line x1="0" y1="22" x2="960" y2="22" stroke="#B69670" stroke-width="2" />
+                <line x1="0" y1="44" x2="960" y2="44" stroke="#B69670" stroke-width="2" />
+                <!-- Floor-to-ceiling Courtyard Acoustic Glazing -->
+                <rect x="70" y="68" width="440" height="358" fill="#DCE6DF" stroke="#141619" stroke-width="3" />
+                <line x1="216" y1="68" x2="216" y2="426" stroke="#141619" stroke-width="2" />
+                <line x1="364" y1="68" x2="364" y2="426" stroke="#141619" stroke-width="2" />
+                <!-- Courtyard Foliage Outside -->
+                <circle cx="170" cy="250" r="64" fill="#4A5D4E" opacity="0.34" />
+                <circle cx="310" cy="280" r="48" fill="#4A5D4E" opacity="0.26" />
+                <rect x="70" y="370" width="440" height="56" fill="#B8C4BA" opacity="0.55" />
+                <!-- Bespoke White Oak Millwork Wall -->
+                <rect x="550" y="68" width="340" height="358" fill="#C9A882" stroke="#8E7250" stroke-width="2" />
+                <rect x="590" y="170" width="160" height="96" fill="#FAF9F6" stroke="#8E7250" stroke-width="2" />
+                <!-- Honed Travertine Monolith Island -->
+                <rect x="460" y="318" width="320" height="108" fill="#E9E5DC" stroke="#141619" stroke-width="2" />
+                <rect x="454" y="310" width="332" height="14" fill="#FAF9F6" stroke="#141619" stroke-width="1.5" />
+                <!-- Radiant Concrete / Travertine Floor -->
+                <polygon points="0,426 960,426 960,540 0,540" fill="#E6E3DA" />
+                <line x1="0" y1="426" x2="960" y2="426" stroke="#141619" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="compare-handle" id="compareHandle">
+              <div class="compare-knob" aria-hidden="true">&#8596;</div>
+            </div>
+          </div>
+
+          <div class="compare-range-row">
+            <span>BEFORE</span>
+            <input type="range" id="compareRange" min="5" max="95" value="50" aria-label="Before and after comparison slider" />
+            <span>AFTER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Interactive Floorplan Material Hotspots -->
+    <section class="arch-section" id="spatial-plan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-idx">03 / Spatial &amp; Material Schedule</div>
+            <h2>Interactive Floorplan Hotspots</h2>
+          </div>
+          <p>Select any numbered pin on the architectural plan to inspect material provenance, thermal/acoustic ratings, and craft specifications.</p>
+        </div>
+
+        <div class="plan-grid">
+          <div class="plan-canvas">
+            <svg viewBox="0 0 640 380" width="100%" role="img" aria-label="Interactive architectural floorplan">
+              <rect x="10" y="10" width="620" height="360" fill="#FAF9F6" stroke="#141619" stroke-width="2" />
+              <!-- Rooms -->
+              <rect x="30" y="30" width="250" height="170" fill="#E5ECE6" stroke="#4A5D4E" stroke-width="1.5" />
+              <text x="155" y="120" text-anchor="middle" font-family="monospace" font-size="11" fill="#364639">CENTRAL COURTYARD</text>
+
+              <rect x="280" y="30" width="330" height="170" fill="#F4F3EF" stroke="#141619" stroke-width="1.5" />
+              <text x="445" y="75" text-anchor="middle" font-family="monospace" font-size="11" fill="#4C5057">KITCHEN &amp; TRAVERTINE ISLAND</text>
+              <rect x="370" y="105" width="150" height="44" fill="#EAE8E1" stroke="#141619" stroke-width="1.2" />
+
+              <rect x="30" y="200" width="370" height="150" fill="#F4F3EF" stroke="#141619" stroke-width="1.5" />
+              <text x="215" y="280" text-anchor="middle" font-family="monospace" font-size="11" fill="#4C5057">LIVING PAVILION · RADIANT SLAB</text>
+
+              <rect x="400" y="200" width="210" height="150" fill="#EAE8E1" stroke="#141619" stroke-width="1.5" />
+              <text x="505" y="280" text-anchor="middle" font-family="monospace" font-size="11" fill="#4C5057">PRIMARY SUITE</text>
+
+              <!-- Hotspots -->
+              <g class="hotspot-group active" data-mat="oak" transform="translate(540, 110)">
+                <circle class="hotspot-ring" r="16" fill="#141619" />
+                <text y="4" text-anchor="middle" fill="#FAF9F6" font-family="monospace" font-size="11" font-weight="bold">01</text>
+              </g>
+              <g class="hotspot-group" data-mat="travertine" transform="translate(445, 127)">
+                <circle class="hotspot-ring" r="16" fill="#141619" />
+                <text y="4" text-anchor="middle" fill="#FAF9F6" font-family="monospace" font-size="11" font-weight="bold">02</text>
+              </g>
+              <g class="hotspot-group" data-mat="glazing" transform="translate(280, 130)">
+                <circle class="hotspot-ring" r="16" fill="#141619" />
+                <text y="4" text-anchor="middle" fill="#FAF9F6" font-family="monospace" font-size="11" font-weight="bold">03</text>
+              </g>
+              <g class="hotspot-group" data-mat="radiant" transform="translate(215, 315)">
+                <circle class="hotspot-ring" r="16" fill="#141619" />
+                <text y="4" text-anchor="middle" fill="#FAF9F6" font-family="monospace" font-size="11" font-weight="bold">04</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="material-card">
+            <div>
+              <div class="mat-tabs" id="matTabs">
+                <button type="button" class="mat-tab active" data-mat="oak">01 Oak</button>
+                <button type="button" class="mat-tab" data-mat="travertine">02 Stone</button>
+                <button type="button" class="mat-tab" data-mat="glazing">03 Glass</button>
+                <button type="button" class="mat-tab" data-mat="radiant">04 Floor</button>
+              </div>
+              <div style="margin-top:20px;">
+                <div class="mat-code" id="matCode">SPEC 01 · MILLWORK</div>
+                <h3 class="mat-title" id="matTitle">Rift-Sawn White Oak</h3>
+                <p class="mat-desc" id="matDesc">Custom architectural cabinetry and slatted acoustic ceilings milled from FSC-certified Oregon white oak with matte raw-oil finish.</p>
+              </div>
+            </div>
+
+            <div class="mat-specs" id="matSpecs">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Scope & Budget Estimator -->
+    <section class="arch-section" id="estimator">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-idx">04 / Scope &amp; Budget Estimator</div>
+            <h2>Project Feasibility Calculator</h2>
+          </div>
+          <p>Configure your project typology, square footage, and material finish tier to preview realistic investment ranges and permitting timelines.</p>
+        </div>
+
+        <div class="estimator-shell">
+          <div class="est-controls">
+            <div>
+              <span class="ctrl-label">1. Project Typology</span>
+              <div class="option-grid" data-est="type">
+                <button type="button" class="opt-btn active" data-value="kitchen">Kitchen &amp; Living<small>Structural open-plan</small></button>
+                <button type="button" class="opt-btn" data-value="adu">Courtyard ADU<small>Detached pavilion</small></button>
+                <button type="button" class="opt-btn" data-value="full">Full Residence<small>Gut architectural</small></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sqft-head">
+                <span class="ctrl-label" style="margin:0;">2. Project Area</span>
+                <span class="sqft-val"><span id="sqftVal">1,250</span> sq ft</span>
+              </div>
+              <input type="range" id="sqftSlider" min="350" max="3800" step="50" value="1250" style="width:100%;accent-color:var(--sage);" />
+            </div>
+
+            <div>
+              <span class="ctrl-label">3. Material &amp; Craft Tier</span>
+              <div class="option-grid" data-est="tier">
+                <button type="button" class="opt-btn active" data-value="arch">Architectural<small>Clean modern spec</small></button>
+                <button type="button" class="opt-btn" data-value="bespoke">Bespoke<small>Custom millwork</small></button>
+                <button type="button" class="opt-btn" data-value="museum">Museum<small>Imported stone &amp; steel</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="est-output">
+            <div>
+              <div class="mat-code" style="color:#9BB39F;">ESTIMATED TURNKEY INVESTMENT</div>
+              <div class="budget-range" id="budgetRange">$262k – $318k</div>
+              <div class="budget-sub" id="costPerSqft">Approx. $210 – $255 / sq ft · Design + Permits + Build</div>
+
+              <div class="timeline-bar" aria-hidden="true">
+                <div class="tl-seg-1" id="tl1" style="width:24%;"></div>
+                <div class="tl-seg-2" id="tl2" style="width:22%;"></div>
+                <div class="tl-seg-3" id="tl3" style="width:54%;"></div>
+              </div>
+              <div class="tl-legend" id="tlLegend">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <span class="ctrl-label" style="color:rgba(250,249,246,0.65);">Included Deliverables</span>
+              <ul class="deliverables-list" id="deliverablesList">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+
+            <button type="button" class="btn btn-sage" id="attachEstimateBtn">Attach Estimate to Consultation Request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="container footer-row">
+      <div><strong>VALE &amp; STONE</strong> · Architectural Remodeling &amp; Courtyard Studio</div>
+      <div style="font-family:var(--mono);font-size:11px;">Interactive Studio Prototype · 100% Offline Self-Contained HTML</div>
+    </div>
+  </footer>
+
+  <!-- Consultation Modal -->
+  <div class="modal-backdrop" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Commission &amp; Site Consultation</h3>
+        <button type="button" class="close-modal" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="consultForm">
+        <div class="field">
+          <label for="clientName">Full Name</label>
+          <input id="clientName" type="text" placeholder="Elena Vance" required />
+        </div>
+        <div class="field">
+          <label for="clientEmail">Email Address</label>
+          <input id="clientEmail" type="email" placeholder="elena@example.com" required />
+        </div>
+        <div class="field">
+          <label for="clientCity">Project Location</label>
+          <input id="clientCity" type="text" placeholder="Portland, OR / Seattle, WA" required />
+        </div>
+        <div class="field">
+          <label for="clientScope">Scope &amp; Attached Estimate</label>
+          <textarea id="clientScope" rows="3" placeholder="Tell us about your property, target timeline, and architectural goals..."></textarea>
+        </div>
+        <div class="form-error" id="formError">Please complete your name, a valid email, and project location.</div>
+        <button type="submit" class="btn btn-dark" style="width:100%;">Submit Studio Inquiry</button>
+      </form>
+
+      <div class="confirm-box" id="confirmBox">
+        <strong style="display:block;margin-bottom:6px;">Inquiry Logged · Ref #<span id="refCode">VS-2026</span></strong>
+        <p style="margin:0;font-size:14px;color:var(--ink-muted);" id="confirmMsg">
+          Our principal architect will review your site brief and respond within 2 business days with preliminary feasibility dates.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Before / After Slider
+    const stage = document.getElementById('compareStage');
+    const afterLayer = document.getElementById('afterLayer');
+    const handle = document.getElementById('compareHandle');
+    const compareRange = document.getElementById('compareRange');
+    const snapButtons = document.querySelectorAll('.snap-btn');
+
+    function setSliderPct(pct) {
+      const clamped = Math.max(5, Math.min(95, Number(pct)));
+      afterLayer.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      handle.style.left = `${clamped}%`;
+      compareRange.value = clamped;
+      snapButtons.forEach((b) => b.classList.toggle('active', Number(b.dataset.snap) === Math.round(clamped)));
+    }
+
+    let dragging = false;
+    function updateFromPointer(clientX) {
+      const rect = stage.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSliderPct(pct);
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      updateFromPointer(e.clientX);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (dragging) updateFromPointer(e.clientX);
+    });
+    stage.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('pointercancel', () => { dragging = false; });
+
+    compareRange.addEventListener('input', (e) => setSliderPct(e.target.value));
+    snapButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setSliderPct(btn.dataset.snap));
+    });
+
+    // 2. Floorplan Material Hotspots
+    const MATERIALS = {
+      oak: {
+        code: 'SPEC 01 · MILLWORK & CEILINGS',
+        title: 'Rift-Sawn White Oak',
+        desc: 'Custom architectural cabinetry and slatted acoustic ceilings milled from FSC-certified Oregon white oak with matte raw-oil finish.',
+        specs: [
+          ['Origin', 'Willamette Valley, OR'],
+          ['Acoustic NRC', '0.65 (Slatted + Felt Backing)'],
+          ['Finish', 'Zero-VOC Matte Hardwax Oil'],
+          ['Lead Time', '6–8 Weeks Custom Mill']
+        ]
+      },
+      travertine: {
+        code: 'SPEC 02 · MONOLITHIC STONE',
+        title: 'Honed Roman Travertine',
+        desc: 'Vein-cut unsealed travertine slabs fabricated into a cantilevered 12-foot kitchen island and integrated trough sink.',
+        specs: [
+          ['Quarry', 'Tivoli, Italy'],
+          ['Slab Thickness', '30mm Mitered to 75mm'],
+          ['Surface', 'Open-Pore Honed'],
+          ['Cost Index', '$$$ · Tier 2 Bespoke']
+        ]
+      },
+      glazing: {
+        code: 'SPEC 03 · ENVELOPE',
+        title: 'Triple-Pane Acoustic Glazing',
+        desc: 'Thermally broken anodized aluminum frames with low-iron triple glazing opening the living pavilion directly onto the courtyard.',
+        specs: [
+          ['U-Value', '0.14 Btu/(hr·ft²·°F)'],
+          ['Sound Rating', 'STC 41 Acoustic Laminated'],
+          ['Frame Profile', '28mm Sightline Charcoal'],
+          ['Operation', 'Lift-and-Slide Flush Sill']
+        ]
+      },
+      radiant: {
+        code: 'SPEC 04 · THERMAL SLAB',
+        title: 'Hydronic Radiant Floor',
+        desc: 'Low-temperature closed-loop hydronic tubing embedded in a micro-topped architectural concrete slab for silent winter warmth.',
+        specs: [
+          ['Heat Source', 'Air-to-Water Heat Pump'],
+          ['Zones', '4 Independent Room Loops'],
+          ['Energy Gain', '-34% vs Forced Air'],
+          ['Warranty', '25-Year Manifold System']
+        ]
+      }
+    };
+
+    function selectMaterial(key) {
+      const m = MATERIALS[key];
+      document.getElementById('matCode').textContent = m.code;
+      document.getElementById('matTitle').textContent = m.title;
+      document.getElementById('matDesc').textContent = m.desc;
+      document.getElementById('matSpecs').innerHTML = m.specs
+        .map(([k, v]) => `<div class="mat-spec-row"><span>${k}</span><strong>${v}</strong></div>`)
+        .join('');
+
+      document.querySelectorAll('.hotspot-group').forEach((g) => g.classList.toggle('active', g.dataset.mat === key));
+      document.querySelectorAll('.mat-tab').forEach((t) => t.classList.toggle('active', t.dataset.mat === key));
+    }
+
+    document.querySelectorAll('.hotspot-group, .mat-tab').forEach((el) => {
+      el.addEventListener('click', () => selectMaterial(el.dataset.mat));
+    });
+
+    // 3. Scope & Budget Estimator
+    const estState = { type: 'kitchen', sqft: 1250, tier: 'arch' };
+
+    const TYPE_RATES = {
+      kitchen: { base: 210, designMo: 2, permitMo: 2, buildMo: 4, label: 'Kitchen & Living Remodel' },
+      adu: { base: 265, designMo: 2, permitMo: 3, buildMo: 6, label: 'Courtyard ADU Pavilion' },
+      full: { base: 295, designMo: 3, permitMo: 3, buildMo: 8, label: 'Full Residence Remodel' }
+    };
+    const TIER_MULT = {
+      arch: { mult: 1.0, label: 'Architectural' },
+      bespoke: { mult: 1.28, label: 'Bespoke' },
+      museum: { mult: 1.58, label: 'Museum' }
+    };
+
+    function renderEstimator() {
+      const t = TYPE_RATES[estState.type];
+      const tier = TIER_MULT[estState.tier];
+      const lowRate = Math.round(t.base * tier.mult);
+      const highRate = Math.round(lowRate * 1.21);
+      const lowTotal = Math.round((estState.sqft * lowRate) / 1000);
+      const highTotal = Math.round((estState.sqft * highRate) / 1000);
+
+      document.getElementById('sqftVal').textContent = estState.sqft.toLocaleString();
+      document.getElementById('budgetRange').textContent = `$${lowTotal}k – $${highTotal}k`;
+      document.getElementById('costPerSqft').textContent =
+        `Approx. $${lowRate} – $${highRate} / sq ft · ${t.label} (${tier.label})`;
+
+      const totalMo = t.designMo + t.permitMo + t.buildMo;
+      document.getElementById('tl1').style.width = `${Math.round((t.designMo / totalMo) * 100)}%`;
+      document.getElementById('tl2').style.width = `${Math.round((t.permitMo / totalMo) * 100)}%`;
+      document.getElementById('tl3').style.width = `${Math.round((t.buildMo / totalMo) * 100)}%`;
+
+      document.getElementById('tlLegend').innerHTML = `
+        <div>Design: ${t.designMo} mo</div>
+        <div>Permits: ${t.permitMo} mo</div>
+        <div>Build: ${t.buildMo} mo (${totalMo} mo total)</div>
+      `;
+
+      const deliverables = [
+        '3D LiDAR existing-conditions scan & schematic studies',
+        'Full structural engineering & municipal permit set',
+        `${tier.label}-tier material schedule & millwork shop drawings`,
+        'Dedicated site superintendent & weekly photo logs'
+      ];
+      document.getElementById('deliverablesList').innerHTML = deliverables.map((d) => `<li>${d}</li>`).join('');
+    }
+
+    document.querySelectorAll('.option-grid[data-est]').forEach((group) => {
+      const key = group.dataset.est;
+      group.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.opt-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          estState[key] = btn.dataset.value;
+          renderEstimator();
+        });
+      });
+    });
+
+    document.getElementById('sqftSlider').addEventListener('input', (e) => {
+      estState.sqft = Number(e.target.value);
+      renderEstimator();
+    });
+
+    // 4. Consultation Modal
+    const modal = document.getElementById('consultModal');
+    const form = document.getElementById('consultForm');
+    const confirmBox = document.getElementById('confirmBox');
+    const formError = document.getElementById('formError');
+
+    function openModal(prefillText = '') {
+      confirmBox.style.display = 'none';
+      form.style.display = 'block';
+      formError.style.display = 'none';
+      if (prefillText) {
+        document.getElementById('clientScope').value = prefillText;
+      }
+      modal.classList.add('open');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    document.getElementById('openModalBtn').addEventListener('click', () => openModal());
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById('attachEstimateBtn').addEventListener('click', () => {
+      const range = document.getElementById('budgetRange').textContent;
+      const meta = document.getElementById('costPerSqft').textContent;
+      openModal(`Attached Feasibility Estimate: ${estState.sqft.toLocaleString()} sq ft · ${range} (${meta}).`);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const city = document.getElementById('clientCity').value.trim();
+      if (!name || !email.includes('@') || !city) {
+        formError.style.display = 'block';
+        return;
+      }
+      formError.style.display = 'none';
+      form.style.display = 'none';
+      confirmBox.style.display = 'block';
+      document.getElementById('refCode').textContent = `VS-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('confirmMsg').textContent =
+        `Thank you, ${name}. We received your ${city} project brief and will reply to ${email} within 2 business days.`;
+    });
+
+    // Init
+    setSliderPct(50);
+    selectMaterial('oak');
+    renderEstimator();
+  </script>
+</body>
+</html>

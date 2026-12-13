@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overseas Merchant Web Concepts — Interactive Prototype Hub (OGf12R)</title>
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #17181C;
+      --ink-muted: #525660;
+      --ink-soft: #7A7F8A;
+      --accent: #B85A32;
+      --sage: #4A5D4E;
+      --line: #E2E0D8;
+      --line-strong: #C9C5B8;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --serif: Georgia, 'Times New Roman', serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      --shadow: 0 12px 32px rgba(23, 24, 28, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 62px;
+      gap: 14px;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-muted);
+    }
+
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      max-width: 820px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 680px;
+      margin: 0 0 26px;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .meta-card span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .meta-card strong { font-size: 14px; }
+
+    .section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .section-title {
+      font-size: 24px;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+      font-size: 15px;
+    }
+
+    .proto-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 900px) {
+      .proto-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .proto-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .proto-preview {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .proto-preview.coffee { background: #EFE7DA; }
+    .proto-preview.arch { background: #EAE8E1; }
+
+    .proto-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .proto-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    .proto-body h3 {
+      margin: 4px 0 6px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    .rationale {
+      background: var(--bg);
+      border-left: 3px solid var(--ink);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .feature-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 6px;
+    }
+    .viewport-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      padding: 10px 12px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    .proto-footer {
+      padding: 18px 24px;
+      border-top: 1px solid var(--line);
+      background: #FCFBF9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.16s ease;
+    }
+    .btn-open:hover { background: var(--accent); }
+    .btn-open.sage:hover { background: var(--sage); }
+
+    .ownership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .own-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .own-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .own-card h4 { margin: 0 0 6px; font-size: 16px; }
+    .own-card p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+
+    .footer {
+      padding: 32px 0 48px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <strong style="font-size:14px;letter-spacing:0.04em;">INDEPENDENT WEB CONCEPT &amp; PROTOTYPE PORTFOLIO</strong>
+      <span class="badge">OGf12R · Desktop &amp; Mobile Ready</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Tailored for Overseas Merchant Studios</div>
+        <h1>Original visual direction + interactive HTML prototypes you can test immediately.</h1>
+        <p>
+          Two distinct, industry-specific concepts built from scratch—no generic SaaS templates, no external CDN dependencies. Open either link directly on desktop or mobile to inspect typography, responsive rhythm, and real interactive flows.
+        </p>
+
+        <div class="meta-strip">
+          <div class="meta-card">
+            <span>What I Owned (100%)</span>
+            <strong>Visual Concept, UI System, Copy &amp; Interactive HTML/JS</strong>
+          </div>
+          <div class="meta-card">
+            <span>Architecture</span>
+            <strong>Zero-Dependency Single-File Prototypes (Offline-Safe)</strong>
+          </div>
+          <div class="meta-card">
+            <span>Engagement Model</span>
+            <strong>Per-Project Settlement · Fast 5–10 Day Turnaround</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Selected Interactive Prototypes</h2>
+        <p class="section-sub">Click through either concept below to test every interactive state on desktop and mobile.</p>
+
+        <div class="proto-grid">
+          <!-- Card 1: KORO Roasters -->
+          <article class="proto-card">
+            <div class="proto-preview coffee">
+              <svg viewBox="0 0 480 200" width="100%" role="img" aria-label="KORO Roasters UI Preview">
+                <rect width="480" height="200" rx="10" fill="#F6F1E9" stroke="#DED4C6" />
+                <rect x="0" y="0" width="480" height="28" rx="10" fill="#1D1714" />
+                <circle cx="20" cy="14" r="4" fill="#C59B5F" />
+                <text x="34" y="18" fill="#F6F1E9" font-family="monospace" font-size="9">KŌRO ROASTERS · KYOTO &amp; PORTLAND</text>
+                <text x="24" y="64" fill="#1D1714" font-family="Georgia, serif" font-size="20" font-weight="bold">Precision-roasted lots</text>
+                <text x="24" y="86" fill="#B85A32" font-family="Georgia, serif" font-size="18" font-style="italic">for unhurried mornings.</text>
+                <rect x="24" y="104" width="108" height="26" rx="13" fill="#B85A32" />
+                <text x="78" y="120" text-anchor="middle" fill="#FFFDF9" font-family="sans-serif" font-size="10" font-weight="bold">Find Your Roast</text>
+                <!-- Mini Radar -->
+                <rect x="300" y="42" width="156" height="140" rx="10" fill="#FBF8F3" stroke="#DED4C6" />
+                <polygon points="378,60 422,92 405,144 351,144 334,92" fill="none" stroke="#DED4C6" />
+                <polygon points="378,68 412,96 396,134 360,132 344,94" fill="rgba(184,90,50,0.28)" stroke="#B85A32" stroke-width="1.8" />
+                <text x="378" y="168" text-anchor="middle" fill="#5C4F46" font-family="monospace" font-size="8">LIVE FLAVOR RADAR</text>
+              </svg>
+            </div>
+
+            <div class="proto-body">
+              <div>
+                <div class="proto-tag">Prototype 01 · Specialty Coffee DTC Ecommerce</div>
+                <h3>KŌRO Roasters — Kyoto &amp; Portland</h3>
+              </div>
+
+              <div class="rationale">
+                <strong>Why this style fits:</strong> Warm tactile linen, editorial serif typography, and copper accents evoke craft roasting and sensory ritual—boosting perceived value over standard Shopify themes.
+              </div>
+
+              <ul class="feature-list">
+                <li><strong>Interactive Bean Matcher:</strong> Filters by roast, brew method, and tasting direction with a live 5-axis SVG flavor radar.</li>
+                <li><strong>Brew Ratio Calculator:</strong> Adjust dose (12–30g) &amp; ratio (1:14–1:18) for live water stages and pour timing.</li>
+                <li><strong>Slide-Over Subscription Bag:</strong> Whole bean/grind selection, -15% bi-weekly toggle, free-shipping meter, and quantity controls.</li>
+              </ul>
+
+              <div class="viewport-note">
+                Mobile &amp; Desktop: Includes a sticky mobile bottom action bar (&lt;768px) for 1-thumb access to Matcher, Brew Lab, and Bag.
+              </div>
+            </div>
+
+            <div class="proto-footer">
+              <span class="proto-tag">File: 01-artisan-roastery.html</span>
+              <a href="./01-artisan-roastery.html" class="btn-open">Open Live Prototype &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Card 2: VALE & STONE -->
+          <article class="proto-card">
+            <div class="proto-preview arch">
+              <svg viewBox="0 0 480 200" width="100%" role="img" aria-label="VALE &amp; STONE UI Preview">
+                <rect width="480" height="200" rx="10" fill="#F4F3EF" stroke="#D6D3CA" />
+                <rect x="0" y="0" width="480" height="28" fill="#FAF9F6" />
+                <line x1="0" y1="28" x2="480" y2="28" stroke="#D6D3CA" />
+                <text x="20" y="18" fill="#141619" font-family="sans-serif" font-size="10" font-weight="bold" letter-spacing="2">VALE &amp; STONE</text>
+                <text x="24" y="62" fill="#4A5D4E" font-family="monospace" font-size="9">02 / BEFORE &amp; AFTER ELEVATION</text>
+                <!-- Split Compare Preview -->
+                <rect x="24" y="74" width="212" height="106" fill="#DCD7CB" stroke="#141619" />
+                <rect x="236" y="74" width="220" height="106" fill="#E5ECE6" stroke="#141619" />
+                <line x1="236" y1="68" x2="236" y2="186" stroke="#141619" stroke-width="2" />
+                <circle cx="236" cy="127" r="12" fill="#141619" />
+                <text x="236" y="131" text-anchor="middle" fill="#FAF9F6" font-family="monospace" font-size="9">&#8596;</text>
+                <text x="128" y="130" text-anchor="middle" fill="#525660" font-family="monospace" font-size="9">1984 PARTITION</text>
+                <text x="346" y="130" text-anchor="middle" fill="#364639" font-family="monospace" font-size="9">2026 PAVILION</text>
+              </svg>
+            </div>
+
+            <div class="proto-body">
+              <div>
+                <div class="proto-tag">Prototype 02 · High-Ticket Architectural Remodeling</div>
+                <h3>VALE &amp; STONE — Architectural Studio</h3>
+              </div>
+
+              <div class="rationale">
+                <strong>Why this style fits:</strong> Swiss architectural minimalism, numbered section indices, and hairline grids communicate engineering rigor and justify $150k–$400k+ remodeling commissions.
+              </div>
+
+              <ul class="feature-list">
+                <li><strong>Touch-Ready Before / After Slider:</strong> Smooth pointer/touch drag &amp; snap controls comparing 1984 vs 2026 elevation.</li>
+                <li><strong>Interactive Floorplan Hotspots:</strong> Clickable pins on an SVG floorplan revealing oak, travertine, glazing, and radiant specs.</li>
+                <li><strong>Scope &amp; Budget Estimator:</strong> Live USD range, permitting timeline bar, and 1-click attachment into the Consultation Modal.</li>
+              </ul>
+
+              <div class="viewport-note">
+                Mobile &amp; Desktop: Touch-action pointer capture on the comparison slider + responsive single-column stacking on narrow screens.
+              </div>
+            </div>
+
+            <div class="proto-footer">
+              <span class="proto-tag">File: 02-architectural-studio.html</span>
+              <a href="./02-architectural-studio.html" class="btn-open sage">Open Live Prototype &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How I Collaborate With Your Studio</h2>
+        <p class="section-sub">Clean handoff, predictable per-project pricing, and zero template lock-in.</p>
+
+        <div class="ownership-grid">
+          <div class="own-card">
+            <div class="own-num">01 / CONCEPT</div>
+            <h4>Original Visual Direction</h4>
+            <p>Tailored typography, color hierarchy, and layout rhythm matched to each merchant's price point and buyer psychology.</p>
+          </div>
+          <div class="own-card">
+            <div class="own-num">02 / INTERACTION</div>
+            <h4>Testable HTML Prototypes</h4>
+            <p>Real clickable states, calculators, drawers, and touch gestures—ready for client sign-off on phone and desktop.</p>
+          </div>
+          <div class="own-card">
+            <div class="own-num">03 / RESPONSIVE</div>
+            <h4>Mobile-First Polish</h4>
+            <p>Intentional mobile ergonomics (sticky quick-bars, touch-friendly sliders, clean typography scaling) rather than cramped desktop shrink.</p>
+          </div>
+          <div class="own-card">
+            <div class="own-num">04 / HANDOFF</div>
+            <h4>Developer-Ready Code</h4>
+            <p>Semantic HTML/CSS/JS with clean tokens, making it effortless for your engineering team or Shopify/Webflow buildout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>Portfolio Hub · Ready for Cloudflare Pages / Vercel / GitHub Pages</span>
+    <span style="font-family:var(--mono);">100% Self-Contained Static Bundle</span>
+  </footer>
+</body>
+</html>

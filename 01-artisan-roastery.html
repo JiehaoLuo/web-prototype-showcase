@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KŌRO Roasters — Kyoto &amp; Portland | Small-Batch Specialty Coffee</title>
+  <style>
+    :root {
+      --bg: #F6F1E9;
+      --bg-alt: #EFE7DA;
+      --surface: #FBF8F3;
+      --ink: #1D1714;
+      --ink-muted: #5C4F46;
+      --ink-soft: #857569;
+      --accent: #B85A32;
+      --accent-dark: #934321;
+      --accent-soft: #F3E2D8;
+      --gold: #C59B5F;
+      --sage: #4E6352;
+      --line: #DED4C6;
+      --line-strong: #C9BBA8;
+      --shadow: 0 14px 36px rgba(29, 23, 20, 0.08);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 68px;
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Announcement Bar */
+    .top-strip {
+      background: var(--ink);
+      color: #F6F1E9;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .top-strip span strong { color: var(--gold); font-weight: 600; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 241, 233, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .nav-links {
+      display: none;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-tag {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink-muted);
+      background: var(--surface);
+    }
+    @media (min-width: 640px) { .pill-tag { display: inline-flex; align-items: center; gap: 6px; } }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .cart-trigger:hover { background: var(--accent); border-color: var(--accent); }
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: var(--surface); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (min-width: 920px) {
+      .hero { padding: 64px 0 72px; }
+      .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 52px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      max-width: 520px;
+    }
+    .metric-val {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .metric-lbl {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .hero-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--line-strong);
+      margin-bottom: 18px;
+    }
+    .roast-badge {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .hero-visual-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hero-visual-footer strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    /* Section Shell */
+    section.section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+    @media (min-width: 768px) {
+      .section-head-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.15;
+      margin: 0;
+      font-weight: 600;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 540px;
+      font-size: 15px;
+    }
+
+    /* Bean Matcher */
+    .matcher-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 920px) {
+      .matcher-shell {
+        grid-template-columns: 1fr 1.15fr;
+        padding: 34px;
+        gap: 36px;
+      }
+    }
+    .filter-group { margin-bottom: 22px; }
+    .filter-group:last-child { margin-bottom: 0; }
+    .filter-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .match-result {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .match-origin {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .match-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      margin: 4px 0 4px;
+      line-height: 1.2;
+    }
+    .match-notes {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .match-price {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    @media (min-width: 560px) {
+      .match-grid { grid-template-columns: 200px 1fr; }
+    }
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .radar-caption {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .spec-bars { display: flex; flex-direction: column; gap: 10px; }
+    .spec-row { display: flex; flex-direction: column; gap: 4px; }
+    .spec-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .bar-track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .match-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .match-meta span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+    .match-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Catalog */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1060px) { .catalog-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .bag-art {
+      background: var(--bg-alt);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border: 1px solid var(--line);
+    }
+    .roast-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-muted);
+    }
+    .product-origin {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .product-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      margin: 4px 0;
+      line-height: 1.2;
+    }
+    .product-notes {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .card-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .mini-select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .mode-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--ink-muted);
+    }
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .price-tag {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .price-tag small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--sage);
+    }
+
+    /* Brew Ratio Calculator */
+    .brew-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    @media (min-width: 900px) {
+      .brew-shell {
+        grid-template-columns: 1fr 1.1fr;
+        padding: 34px;
+        gap: 36px;
+      }
+    }
+    .slider-block {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .slider-head label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+    .slider-val {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .brew-output {
+      background: var(--ink);
+      color: #F6F1E9;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brew-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-bottom: 1px solid rgba(246, 241, 233, 0.16);
+      padding-bottom: 18px;
+    }
+    .brew-stat-val {
+      font-family: var(--serif);
+      font-size: 26px;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .brew-stat-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(246, 241, 233, 0.68);
+      margin-top: 4px;
+    }
+    .pour-stages {
+      display: grid;
+      gap: 10px;
+    }
+    .stage-row {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 13px;
+    }
+    .stage-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gold);
+    }
+    .stage-water {
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0 56px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* Slide-over Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 23, 20, 0.48);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      box-shadow: -12px 0 40px rgba(29, 23, 20, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 0;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .shipping-meter {
+      padding: 12px 20px;
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .shipping-track {
+      height: 6px;
+      background: var(--line);
+      border-radius: 999px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+    .shipping-fill {
+      height: 100%;
+      background: var(--sage);
+      transition: width 0.25s ease;
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cart-item {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .cart-item-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .cart-item-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .qty-box button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+    }
+    .qty-box span {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .drawer-foot {
+      padding: 18px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #F6F1E9;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 768px) { .toast { bottom: 26px; } }
+
+    /* Mobile Sticky Quick-Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(251, 248, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 8px;
+      z-index: 45;
+    }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    .mobile-bar a, .mobile-bar button {
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+    }
+    .mobile-bar button {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <span><strong>Batch 048</strong> · Roasted Tuesdays in Kyoto &amp; Portland</span>
+    <span>Free Express Dispatch over <strong>$45</strong></span>
+    <span>Bi-Weekly Roaster's Club <strong>-15%</strong></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#1D1714" />
+          <circle cx="18" cy="18" r="10" fill="none" stroke="#C59B5F" stroke-width="1.5" />
+          <path d="M18 8 C14 13, 22 23, 18 28" fill="none" stroke="#B85A32" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="brand-name">KŌRO</div>
+          <div class="brand-sub">Kyoto &amp; Portland</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#matcher">Bean Matcher</a>
+        <a href="#roasts">Current Lots</a>
+        <a href="#brew-lab">Brew Lab</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="pill-tag">Roast Date: Dec 12</span>
+        <button class="cart-trigger" id="openCartBtn" type="button">
+          <span>Bag</span>
+          <span class="cart-count" id="headerCartCount">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Small-Batch Direct Trade Roastery</div>
+          <h1>Precision-roasted lots for <em>unhurried</em> mornings.</h1>
+          <p class="hero-lead">
+            Sourced directly from high-elevation micro-lots in Ethiopia, Colombia, and Costa Rica,
+            roasted on Loring convection drums in Kyoto and Portland for clarity, sweetness, and clean finish.
+          </p>
+          <div class="hero-ctas">
+            <a href="#matcher" class="btn btn-primary">Find Your Roast</a>
+            <a href="#brew-lab" class="btn btn-outline">Open Brew Calculator</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">1,950m+</div>
+              <div class="metric-lbl">Avg Elevation</div>
+            </div>
+            <div>
+              <div class="metric-val">48 hrs</div>
+              <div class="metric-lbl">Roast to Dispatch</div>
+            </div>
+            <div>
+              <div class="metric-val">87.5+</div>
+              <div class="metric-lbl">SCA Cupping Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="KORO Signature Pour-Over &amp; Bag Illustration">
+          <div class="hero-visual-top">
+            <span>LOT #KY-048 · WASHED HEIRLOOM</span>
+            <span class="roast-badge">LIGHT NORDIC</span>
+          </div>
+          <svg viewBox="0 0 460 280" width="100%" role="img" aria-label="Illustrated coffee bag and glass pour-over carafe">
+            <rect x="0" y="0" width="460" height="280" rx="14" fill="#EFE7DA" />
+            <!-- Subtle sun arc -->
+            <circle cx="340" cy="78" r="46" fill="#C59B5F" opacity="0.22" />
+            <!-- Coffee Bag -->
+            <g transform="translate(56, 36)">
+              <path d="M18 0 L152 0 L166 24 L166 208 L4 208 L4 24 Z" fill="#FBF8F3" stroke="#1D1714" stroke-width="2" />
+              <path d="M18 0 L152 0 L146 22 L24 22 Z" fill="#DED4C6" stroke="#1D1714" stroke-width="1.5" />
+              <rect x="20" y="42" width="130" height="122" rx="4" fill="#1D1714" />
+              <rect x="26" y="48" width="118" height="110" rx="2" fill="none" stroke="#C59B5F" stroke-width="1" />
+              <text x="85" y="76" text-anchor="middle" fill="#F6F1E9" font-family="Georgia, serif" font-size="18" font-weight="bold">KŌRO</text>
+              <text x="85" y="94" text-anchor="middle" fill="#C59B5F" font-family="monospace" font-size="8" letter-spacing="2">YIRGACHEFFE</text>
+              <line x1="42" y1="106" x2="128" y2="106" stroke="#5C4F46" stroke-width="1" />
+              <text x="85" y="123" text-anchor="middle" fill="#F6F1E9" font-family="sans-serif" font-size="9">Jasmine · Bergamot</text>
+              <text x="85" y="137" text-anchor="middle" fill="#DED4C6" font-family="sans-serif" font-size="9">White Peach</text>
+              <rect x="64" y="176" width="42" height="16" rx="8" fill="#B85A32" />
+              <text x="85" y="187" text-anchor="middle" fill="#FFFDF9" font-family="monospace" font-size="8">250G</text>
+            </g>
+            <!-- Pour-over V60 & Carafe -->
+            <g transform="translate(262, 62)">
+              <!-- Dripper -->
+              <polygon points="18,12 122,12 88,68 52,68" fill="#FBF8F3" stroke="#1D1714" stroke-width="2" />
+              <line x1="36" y1="22" x2="104" y2="22" stroke="#B85A32" stroke-width="2" />
+              <rect x="40" y="68" width="60" height="8" rx="3" fill="#1D1714" />
+              <!-- Glass Carafe -->
+              <path d="M44 76 L96 76 L116 146 C118 158 108 168 94 168 L46 168 C32 168 22 158 24 146 Z" fill="#FBF8F3" fill-opacity="0.72" stroke="#1D1714" stroke-width="2" />
+              <!-- Coffee Liquid -->
+              <path d="M31 124 L109 124 L114 146 C115 156 106 164 94 164 L46 164 C34 164 25 156 26 146 Z" fill="#5A2E1A" opacity="0.88" />
+              <!-- Handle -->
+              <path d="M104 92 C132 92 134 142 112 146" fill="none" stroke="#1D1714" stroke-width="3" stroke-linecap="round" />
+              <!-- Steam -->
+              <path d="M60 4 C54 -6 66 -12 60 -20" fill="none" stroke="#B85A32" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+              <path d="M80 4 C74 -6 86 -12 80 -20" fill="none" stroke="#B85A32" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+            </g>
+          </svg>
+          <div class="hero-visual-footer">
+            <div>
+              <strong>KYOTO ROASTERY</strong>
+              Nakagyo-ku, Kyoto 604-8006
+            </div>
+            <div>
+              <strong>PORTLAND ROASTERY</strong>
+              SE Division St, Portland OR
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Interactive Bean Matcher / Flavor Compass -->
+    <section class="section" id="matcher">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <div class="eyebrow">01 / Interactive Flavor Compass</div>
+            <h2>Bean Matcher</h2>
+          </div>
+          <p>Select your preferred roast profile, brewer, and tasting direction to generate a tailored lot match and live flavor radar.</p>
+        </div>
+
+        <div class="matcher-shell">
+          <div>
+            <div class="filter-group">
+              <span class="filter-label">1. Roast Profile</span>
+              <div class="chip-row" data-filter="roast">
+                <button type="button" class="chip active" data-value="light">Light Nordic</button>
+                <button type="button" class="chip" data-value="medium">Medium Classic</button>
+                <button type="button" class="chip" data-value="espresso">Espresso Reserve</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">2. Brew Method</span>
+              <div class="chip-row" data-filter="method">
+                <button type="button" class="chip active" data-value="v60">Pour-Over V60</button>
+                <button type="button" class="chip" data-value="espresso">Espresso</button>
+                <button type="button" class="chip" data-value="aeropress">AeroPress</button>
+                <button type="button" class="chip" data-value="french">French Press</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">3. Primary Tasting Direction</span>
+              <div class="chip-row" data-filter="note">
+                <button type="button" class="chip active" data-value="floral">Jasmine &amp; Bergamot</button>
+                <button type="button" class="chip" data-value="fruit">Stone Fruit &amp; Honey</button>
+                <button type="button" class="chip" data-value="cacao">Dark Cacao &amp; Fig</button>
+                <button type="button" class="chip" data-value="spice">Spiced Pecan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-result" id="matchResultCard">
+            <div class="match-top">
+              <div>
+                <div class="match-origin" id="matchOrigin">ETHIOPIA · GEDEB</div>
+                <h3 class="match-title" id="matchTitle">Worka Sakaro Washed</h3>
+                <p class="match-notes" id="matchNotes">Jasmine blossom, white peach, bergamot tea finish.</p>
+              </div>
+              <div class="match-price" id="matchPrice">$21.00</div>
+            </div>
+
+            <div class="match-grid">
+              <div class="radar-wrap">
+                <svg id="flavorRadar" viewBox="0 0 200 200" width="180" height="180" aria-label="Flavor Radar Chart">
+                  <!-- Rings -->
+                  <polygon points="100,25 171,77 144,160 56,160 29,77" fill="none" stroke="#DED4C6" stroke-width="1" />
+                  <polygon points="100,50 147,85 129,140 71,140 53,85" fill="none" stroke="#DED4C6" stroke-width="1" />
+                  <polygon points="100,75 124,92 115,120 85,120 76,92" fill="none" stroke="#DED4C6" stroke-width="1" />
+                  <!-- Axes -->
+                  <line x1="100" y1="100" x2="100" y2="25" stroke="#DED4C6" stroke-width="1" />
+                  <line x1="100" y1="100" x2="171" y2="77" stroke="#DED4C6" stroke-width="1" />
+                  <line x1="100" y1="100" x2="144" y2="160" stroke="#DED4C6" stroke-width="1" />
+                  <line x1="100" y1="100" x2="56" y2="160" stroke="#DED4C6" stroke-width="1" />
+                  <line x1="100" y1="100" x2="29" y2="77" stroke="#DED4C6" stroke-width="1" />
+                  <!-- Data Polygon -->
+                  <polygon id="radarPoly" points="100,32 158,82 126,136 70,141 38,80" fill="rgba(184, 90, 50, 0.24)" stroke="#B85A32" stroke-width="2" />
+                  <!-- Labels -->
+                  <text x="100" y="15" text-anchor="middle" font-family="monospace" font-size="9" fill="#5C4F46">ACIDITY</text>
+                  <text x="180" y="76" text-anchor="start" font-family="monospace" font-size="9" fill="#5C4F46">SWEET</text>
+                  <text x="150" y="176" text-anchor="middle" font-family="monospace" font-size="9" fill="#5C4F46">BODY</text>
+                  <text x="50" y="176" text-anchor="middle" font-family="monospace" font-size="9" fill="#5C4F46">ROAST</text>
+                  <text x="20" y="76" text-anchor="end" font-family="monospace" font-size="9" fill="#5C4F46">FLORAL</text>
+                </svg>
+                <span class="radar-caption">Live 5-Axis Cup Profile</span>
+              </div>
+
+              <div class="spec-bars" id="specBars">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="match-meta">
+              <div><span>Elevation</span><strong id="metaElevation">2,100m</strong></div>
+              <div><span>Process</span><strong id="metaProcess">Washed</strong></div>
+              <div><span>Ideal Ratio</span><strong id="metaRatio">1:16 · 93°C</strong></div>
+            </div>
+
+            <div class="match-actions">
+              <span style="font-size:12px;color:var(--ink-muted);" id="matchReason">Matched for bright pour-over clarity.</span>
+              <button type="button" class="btn btn-primary btn-sm" id="addMatchedBtn">Add Matched Bag (250g)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Current Lots Catalog -->
+    <section class="section" id="roasts">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <div class="eyebrow">02 / Seasonal Micro-Lots</div>
+            <h2>Current Roasts</h2>
+          </div>
+          <p>Select whole bean or custom grind, switch between single purchase or bi-weekly delivery (-15%), and add directly to your bag.</p>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Interactive Brew Ratio Calculator -->
+    <section class="section" id="brew-lab">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <div class="eyebrow">03 / Interactive Brew Lab</div>
+            <h2>Pour-Over Ratio Calculator</h2>
+          </div>
+          <p>Dial in your morning dose and target strength. Water stages and bloom timing recalculate live.</p>
+        </div>
+
+        <div class="brew-shell">
+          <div>
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="doseSlider">Coffee Dose</label>
+                <span class="slider-val"><span id="doseVal">18</span>g</span>
+              </div>
+              <input id="doseSlider" type="range" min="12" max="30" step="1" value="18" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="ratioSlider">Brew Ratio (1 : N)</label>
+                <span class="slider-val">1 : <span id="ratioVal">16</span></span>
+              </div>
+              <input id="ratioSlider" type="range" min="14" max="18" step="0.5" value="16" />
+            </div>
+
+            <div class="filter-group" style="margin-top:18px;">
+              <span class="filter-label">Extraction Style</span>
+              <div class="chip-row" id="brewStyleChips">
+                <button type="button" class="chip active" data-style="v60">V60 Pulse Pour (93°C)</button>
+                <button type="button" class="chip" data-style="immersion">Clever / Immersion (95°C)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="brew-output">
+            <div class="brew-stats">
+              <div>
+                <div class="brew-stat-val" id="totalWaterOut">288ml</div>
+                <div class="brew-stat-lbl">Total Water</div>
+              </div>
+              <div>
+                <div class="brew-stat-val" id="brewTempOut">93°C</div>
+                <div class="brew-stat-lbl">Water Temp</div>
+              </div>
+              <div>
+                <div class="brew-stat-val" id="brewTimeOut">2:45</div>
+                <div class="brew-stat-lbl">Target Time</div>
+              </div>
+            </div>
+
+            <div class="pour-stages" id="pourStages">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:var(--serif);font-size:17px;color:var(--ink);">KŌRO Roasters</strong>
+        <span> · Kyoto &amp; Portland · Direct Trade Specialty Coffee</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:11px;">
+        Interactive DTC Prototype · 100% Offline Self-Contained HTML
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-bar">
+    <a href="#matcher">Matcher</a>
+    <a href="#brew-lab">Brew Lab</a>
+    <button type="button" id="mobileCartBtn">Bag (<span id="mobileCartCount">1</span>)</button>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Your Roast Bag</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close Bag">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <div id="shippingMsg">Add $24.00 more for complimentary Express Dispatch</div>
+      <div class="shipping-track">
+        <div class="shipping-fill" id="shippingFill" style="width: 46%;"></div>
+      </div>
+    </div>
+
+    <div class="drawer-items" id="cartItems">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="drawer-foot">
+      <div class="summary-line">
+        <span>Subscription Savings (15%)</span>
+        <span id="cartSavings">$0.00</span>
+      </div>
+      <div class="summary-total">
+        <span>Estimated Total</span>
+        <span id="cartTotal">$21.00</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutBtn">Preview Express Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'worka',
+        origin: 'ETHIOPIA · GEDEB',
+        name: 'Worka Sakaro Washed',
+        roast: 'light',
+        roastLabel: 'Light Nordic',
+        methods: ['v60', 'aeropress'],
+        noteTag: 'floral',
+        notes: 'Jasmine blossom, white peach, bergamot tea finish.',
+        price: 21,
+        elevation: '2,100m',
+        process: 'Washed',
+        idealRatio: '1:16 · 93°C',
+        color: '#C59B5F',
+        profile: { acidity: 90, sweet: 78, body: 55, roast: 24, floral: 94 }
+      },
+      {
+        id: 'huila',
+        origin: 'COLOMBIA · PITALITO',
+        name: 'Finca El Mirador Pink Bourbon',
+        roast: 'light',
+        roastLabel: 'Light-Medium',
+        methods: ['v60', 'aeropress', 'espresso'],
+        noteTag: 'fruit',
+        notes: 'Nectarine, wildflower honey, crisp blood orange.',
+        price: 23,
+        elevation: '1,920m',
+        process: 'Honey',
+        idealRatio: '1:15.5 · 93°C',
+        color: '#B85A32',
+        profile: { acidity: 82, sweet: 88, body: 68, roast: 36, floral: 76 }
+      },
+      {
+        id: 'kyoto-blend',
+        origin: 'KYOTO · HOUSE BLEND',
+        name: 'Kamogawa Espresso Reserve',
+        roast: 'espresso',
+        roastLabel: 'Espresso Reserve',
+        methods: ['espresso', 'french'],
+        noteTag: 'cacao',
+        notes: '72% dark cacao, roasted fig, velvety crema.',
+        price: 19,
+        elevation: '1,650m',
+        process: 'Natural & Washed',
+        idealRatio: '1:2 · 94°C',
+        color: '#4E3629',
+        profile: { acidity: 42, sweet: 82, body: 92, roast: 78, floral: 30 }
+      },
+      {
+        id: 'tarrazu',
+        origin: 'COSTA RICA · TARRAZÚ',
+        name: 'La Pastora Red Honey',
+        roast: 'medium',
+        roastLabel: 'Medium Classic',
+        methods: ['v60', 'french', 'aeropress'],
+        noteTag: 'spice',
+        notes: 'Toasted pecan, muscovado sugar, baked apple.',
+        price: 20,
+        elevation: '1,800m',
+        process: 'Red Honey',
+        idealRatio: '1:15 · 94°C',
+        color: '#7A5438',
+        profile: { acidity: 60, sweet: 90, body: 78, roast: 56, floral: 46 }
+      }
+    ];
+
+    const state = {
+      filters: { roast: 'light', method: 'v60', note: 'floral' },
+      brew: { dose: 18, ratio: 16, style: 'v60' },
+      cardPrefs: {},
+      cart: [
+        { id: 'worka', grind: 'Whole Bean', sub: false, qty: 1 }
+      ]
+    };
+
+    PRODUCTS.forEach((p) => {
+      state.cardPrefs[p.id] = { grind: 'Whole Bean', sub: false };
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function getMatchedProduct() {
+      let best = PRODUCTS[0];
+      let bestScore = -1;
+      for (const p of PRODUCTS) {
+        let score = 0;
+        if (p.roast === state.filters.roast) score += 3;
+        if (p.methods.includes(state.filters.method)) score += 2;
+        if (p.noteTag === state.filters.note) score += 4;
+        if (score > bestScore) {
+          bestScore = score;
+          best = p;
+        }
+      }
+      return best;
+    }
+
+    function computeRadarPoints(profile) {
+      const cx = 100;
+      const cy = 100;
+      const maxR = 75;
+      const angles = [-90, -18, 54, 126, 198].map((deg) => (deg * Math.PI) / 180);
+      const vals = [profile.acidity, profile.sweet, profile.body, profile.roast, profile.floral];
+      return vals
+        .map((val, idx) => {
+          const r = (Math.max(12, val) / 100) * maxR;
+          const x = (cx + r * Math.cos(angles[idx])).toFixed(1);
+          const y = (cy + r * Math.sin(angles[idx])).toFixed(1);
+          return `${x},${y}`;
+        })
+        .join(' ');
+    }
+
+    function renderMatcher() {
+      const p = getMatchedProduct();
+      document.getElementById('matchOrigin').textContent = p.origin;
+      document.getElementById('matchTitle').textContent = p.name;
+      document.getElementById('matchNotes').textContent = p.notes;
+      document.getElementById('matchPrice').textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById('metaElevation').textContent = p.elevation;
+      document.getElementById('metaProcess').textContent = p.process;
+      document.getElementById('metaRatio').textContent = p.idealRatio;
+      document.getElementById('radarPoly').setAttribute('points', computeRadarPoints(p.profile));
+
+      const methodNames = {
+        v60: 'V60 Pour-Over',
+        espresso: 'Espresso',
+        aeropress: 'AeroPress',
+        french: 'French Press'
+      };
+      document.getElementById('matchReason').textContent =
+        `Recommended for ${methodNames[state.filters.method]} · ${p.roastLabel}`;
+
+      const bars = [
+        ['Acidity / Brightness', p.profile.acidity],
+        ['Sweetness', p.profile.sweet],
+        ['Body / Texture', p.profile.body],
+        ['Floral / Aromatics', p.profile.floral]
+      ];
+      document.getElementById('specBars').innerHTML = bars
+        .map(
+          ([label, val]) => `
+          <div class="spec-row">
+            <div class="spec-row-head"><span>${label}</span><span>${val}/100</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${val}%"></div></div>
+          </div>`
+        )
+        .join('');
+
+      document.getElementById('addMatchedBtn').onclick = () => {
+        addToCart(p.id, 'Whole Bean', false);
+        openDrawer();
+      };
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = PRODUCTS.map((p) => {
+        const pref = state.cardPrefs[p.id];
+        const finalPrice = pref.sub ? p.price * 0.85 : p.price;
+        return `
+          <article class="product-card">
+            <div>
+              <div class="bag-art">
+                <span class="roast-pill">${p.roastLabel}</span>
+                <svg viewBox="0 0 120 130" width="110" height="118" aria-hidden="true">
+                  <path d="M22 10 L98 10 L106 24 L106 122 L14 122 L14 24 Z" fill="#FBF8F3" stroke="#1D1714" stroke-width="2" />
+                  <rect x="26" y="34" width="68" height="62" rx="4" fill="${p.color}" />
+                  <text x="60" y="58" text-anchor="middle" fill="#FFFDF9" font-family="Georgia, serif" font-size="11" font-weight="bold">KŌRO</text>
+                  <text x="60" y="74" text-anchor="middle" fill="#F6F1E9" font-family="monospace" font-size="7">${p.process.toUpperCase()}</text>
+                  <text x="60" y="112" text-anchor="middle" fill="#5C4F46" font-family="monospace" font-size="8">250G NET</text>
+                </svg>
+              </div>
+              <div style="margin-top:12px;">
+                <div class="product-origin">${p.origin}</div>
+                <h3 class="product-title">${p.name}</h3>
+                <p class="product-notes">${p.notes}</p>
+              </div>
+            </div>
+
+            <div class="card-controls">
+              <select class="mini-select" data-grind="${p.id}" aria-label="Grind for ${p.name}">
+                <option value="Whole Bean" ${pref.grind === 'Whole Bean' ? 'selected' : ''}>Whole Bean</option>
+                <option value="Pour-Over V60" ${pref.grind === 'Pour-Over V60' ? 'selected' : ''}>Pour-Over V60</option>
+                <option value="Espresso" ${pref.grind === 'Espresso' ? 'selected' : ''}>Espresso Fine</option>
+              </select>
+              <div class="mode-toggle">
+                <button type="button" class="mode-btn ${!pref.sub ? 'active' : ''}" data-sub="${p.id}" data-val="false">One-Time</button>
+                <button type="button" class="mode-btn ${pref.sub ? 'active' : ''}" data-sub="${p.id}" data-val="true">Bi-Weekly -15%</button>
+              </div>
+              <div class="card-footer">
+                <div class="price-tag">
+                  $${finalPrice.toFixed(2)}
+                  ${pref.sub ? '<small>Save 15% · Cancel anytime</small>' : ''}
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-add="${p.id}">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('select[data-grind]').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          state.cardPrefs[e.target.dataset.grind].grind = e.target.value;
+        });
+      });
+      grid.querySelectorAll('button[data-sub]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cardPrefs[btn.dataset.sub].sub = btn.dataset.val === 'true';
+          renderCatalog();
+        });
+      });
+      grid.querySelectorAll('button[data-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.add;
+          const pref = state.cardPrefs[id];
+          addToCart(id, pref.grind, pref.sub);
+          openDrawer();
+        });
+      });
+    }
+
+    function renderBrewLab() {
+      const { dose, ratio, style } = state.brew;
+      const totalWater = Math.round(dose * ratio);
+      const bloom = Math.round(dose * 2.2);
+      const firstPour = Math.round(totalWater * 0.62);
+      const temp = style === 'v60' ? '93°C' : '95°C';
+      const time = style === 'v60' ? (dose >= 24 ? '3:05' : '2:45') : '3:30';
+
+      document.getElementById('doseVal').textContent = dose;
+      document.getElementById('ratioVal').textContent = ratio;
+      document.getElementById('totalWaterOut').textContent = `${totalWater}ml`;
+      document.getElementById('brewTempOut').textContent = temp;
+      document.getElementById('brewTimeOut').textContent = time;
+
+      const stages =
+        style === 'v60'
+          ? [
+              ['0:00 – 0:40', 'Bloom & gentle swirl to saturate grounds', `${bloom}ml`],
+              ['0:40 – 1:25', 'First spiral pour to center mass', `${firstPour}ml`],
+              ['1:25 – 2:45', 'Final pulse pour & clean drawdown', `${totalWater}ml`]
+            ]
+          : [
+              ['0:00 – 0:30', 'Full immersion pour over dry bed', `${totalWater}ml`],
+              ['0:30 – 2:30', 'Steep covered for even thermal extraction', 'Hold'],
+              ['2:30 – 3:30', 'Gentle stir & release drawdown', 'Serve']
+            ];
+
+      document.getElementById('pourStages').innerHTML = stages
+        .map(
+          ([t, desc, w]) => `
+          <div class="stage-row">
+            <span class="stage-time">${t}</span>
+            <span>${desc}</span>
+            <span class="stage-water">${w}</span>
+          </div>`
+        )
+        .join('');
+    }
+
+    function addToCart(id, grind, sub) {
+      const existing = state.cart.find((item) => item.id === id && item.grind === grind && item.sub === sub);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id, grind, sub, qty: 1 });
+      }
+      renderCart();
+      const prod = PRODUCTS.find((p) => p.id === id);
+      showToast(`Added ${prod.name} (${grind}) to your bag`);
+    }
+
+    function renderCart() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('headerCartCount').textContent = totalCount;
+      document.getElementById('mobileCartCount').textContent = totalCount;
+
+      let subtotal = 0;
+      let savings = 0;
+
+      const itemsHtml = state.cart.length
+        ? state.cart
+            .map((item, idx) => {
+              const p = PRODUCTS.find((x) => x.id === item.id);
+              const unitFull = p.price;
+              const unitPaid = item.sub ? unitFull * 0.85 : unitFull;
+              subtotal += unitPaid * item.qty;
+              savings += (unitFull - unitPaid) * item.qty;
+              return `
+                <div class="cart-item">
+                  <div class="cart-item-top">
+                    <div>
+                      <div class="cart-item-title">${p.name}</div>
+                      <div class="cart-item-sub">${item.grind} · ${item.sub ? 'Bi-Weekly (-15%)' : 'One-Time'}</div>
+                    </div>
+                    <button type="button" class="icon-btn" style="width:26px;height:26px;font-size:13px;" data-remove="${idx}" aria-label="Remove item">&times;</button>
+                  </div>
+                  <div class="cart-item-bottom">
+                    <div class="qty-box">
+                      <button type="button" data-qty="${idx}" data-delta="-1" aria-label="Decrease quantity">-</button>
+                      <span>${item.qty}</span>
+                      <button type="button" data-qty="${idx}" data-delta="1" aria-label="Increase quantity">+</button>
+                    </div>
+                    <strong style="font-family:var(--mono);">$${(unitPaid * item.qty).toFixed(2)}</strong>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')
+        : '<p style="color:var(--ink-soft);font-size:14px;text-align:center;margin:32px 0;">Your roast bag is currently empty.</p>';
+
+      document.getElementById('cartItems').innerHTML = itemsHtml;
+      document.getElementById('cartSavings').textContent = `-$${savings.toFixed(2)}`;
+      document.getElementById('cartTotal').textContent = `$${subtotal.toFixed(2)}`;
+
+      const freeThreshold = 45;
+      const pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+      document.getElementById('shippingFill').style.width = `${pct}%`;
+      document.getElementById('shippingMsg').textContent =
+        subtotal >= freeThreshold
+          ? 'Complimentary Express Dispatch unlocked!'
+          : `Add $${(freeThreshold - subtotal).toFixed(2)} more for complimentary Express Dispatch`;
+
+      document.querySelectorAll('button[data-qty]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.qty);
+          const delta = Number(btn.dataset.delta);
+          state.cart[idx].qty += delta;
+          if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll('button[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.cart.splice(Number(btn.dataset.remove), 1);
+          renderCart();
+        });
+      });
+    }
+
+    function openDrawer() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    // Wire Matcher Filter Chips
+    document.querySelectorAll('.chip-row[data-filter]').forEach((group) => {
+      const key = group.dataset.filter;
+      group.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          group.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.filters[key] = chip.dataset.value;
+          renderMatcher();
+        });
+      });
+    });
+
+    // Wire Brew Calculator
+    document.getElementById('doseSlider').addEventListener('input', (e) => {
+      state.brew.dose = Number(e.target.value);
+      renderBrewLab();
+    });
+    document.getElementById('ratioSlider').addEventListener('input', (e) => {
+      state.brew.ratio = Number(e.target.value);
+      renderBrewLab();
+    });
+    document.querySelectorAll('#brewStyleChips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#brewStyleChips .chip').forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        state.brew.style = chip.dataset.style;
+        renderBrewLab();
+      });
+    });
+
+    // Wire Drawer & Checkout Preview
+    document.getElementById('openCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('mobileCartBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeCartBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (!state.cart.length) {
+        showToast('Add at least one roast to preview checkout.');
+        return;
+      }
+      const total = document.getElementById('cartTotal').textContent;
+      closeDrawer();
+      showToast(`Checkout Preview Ready · Order Total ${total}`);
+    });
+
+    // Initial Render
+    renderMatcher();
+    renderCatalog();
+    renderBrewLab();
+    renderCart();
+  </script>
+</body>
+</html>
